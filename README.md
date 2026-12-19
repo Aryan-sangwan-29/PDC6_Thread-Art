@@ -8,7 +8,7 @@ Creating realistic circular string art portraits usually requires either expensi
 
 ## Live Demo
 
-**[Launch ThreadArt on Vercel](https://YOUR-VERCEL-LINK.vercel.app)**
+**[Launch ThreadArt on Vercel](https://pdc6thread-art.vercel.app)**
 
 ## How It Works
 

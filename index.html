@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThreadArt - Circular Thread Portrait Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bgCircle bgOne"></div>
+  <div class="bgCircle bgTwo"></div>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <div class="logoIcon">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+            <line x1="6" y1="12" x2="30" y2="24" stroke="currentColor" stroke-width="1.1" opacity="0.72"/>
+            <line x1="12" y1="4" x2="24" y2="32" stroke="currentColor" stroke-width="1.1" opacity="0.72"/>
+            <line x1="4" y1="22" x2="32" y2="14" stroke="currentColor" stroke-width="1.1" opacity="0.72"/>
+            <line x1="10" y1="30" x2="26" y2="6" stroke="currentColor" stroke-width="1.1" opacity="0.72"/>
+            <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="1.2" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="logoText">
+          <h1>ThreadArt</h1>
+          <p>Circular Nail &amp; Thread Portrait Maker</p>
+        </div>
+      </div>
+
+      <div class="topBtns">
+        <button id="photoBtn" class="btn softBtn" disabled>Download Photo</button>
+        <button id="videoBtn" class="btn softBtn" disabled>Save Video</button>
+        <button id="pinsBtn" class="btn softBtn" disabled>Pin Blueprint</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="left">
+        <div class="section">
+          <div class="sectionTop">
+            <span class="label">Reference Photo</span>
+            <button id="sampleBtn" class="linkBtn" type="button">Try Sample</button>
+          </div>
+
+          <label for="fileInput" id="dropArea" class="upload">
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div id="emptyBox" class="emptyUpload">
+              <div class="plusIcon">+</div>
+              <p class="uploadTitle">Upload your portrait photo</p>
+              <span class="uploadSub">Click or drop JPG, PNG, WebP</span>
+            </div>
+            <div id="previewBox" class="previewUpload hide">
+              <img id="previewImg" alt="Selected portrait">
+              <div class="previewText">
+                <span id="fileName" class="fileNameText">portrait.jpg</span>
+                <span class="changeText">Click to change photo</span>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div class="section">
+          <div class="sectionTop">
+            <span class="label">Board &amp; Thread Style</span>
+          </div>
+          <div class="colors">
+            <button class="colorBtn active" data-theme="ivory" type="button">
+              <span class="dot dotIvory"></span>
+              <span>Ivory &amp; Ink</span>
+            </button>
+            <button class="colorBtn" data-theme="midnight" type="button">
+              <span class="dot dotMidnight"></span>
+              <span>Midnight Gold</span>
+            </button>
+            <button class="colorBtn" data-theme="rose" type="button">
+              <span class="dot dotRose"></span>
+              <span>Rose Cocoa</span>
+            </button>
+            <button class="colorBtn" data-theme="truecolor" type="button">
+              <span class="dot dotColor"></span>
+              <span>True Color</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sectionTop">
+            <span class="label">Weaving &amp; Video Speed</span>
+            <span id="speedText" class="speedTag">Normal</span>
+          </div>
+          <div class="speeds">
+            <button class="speedBtn active" data-speed="normal" type="button">Normal</button>
+            <button class="speedBtn" data-speed="1" type="button">1x</button>
+            <button class="speedBtn" data-speed="2" type="button">2x</button>
+            <button class="speedBtn" data-speed="3" type="button">3x</button>
+            <button class="speedBtn" data-speed="4" type="button">4x</button>
+            <button class="speedBtn" data-speed="5" type="button">5x</button>
+            <button class="speedBtn" data-speed="6" type="button">6x</button>
+            <button class="speedBtn" data-speed="10" type="button">10x</button>
+          </div>
+        </div>
+
+        <div class="noteBox">
+          <div class="noteTitle">100% AUTO-PRECISION MODE</div>
+          <p class="noteText">Every nail-to-nail thread adapts to your photo tones so eyes, hair, and facial details stay clear.</p>
+        </div>
+
+        <div class="videoRow">
+          <div class="videoText">
+            <span class="videoTitle">Record Weaving Video</span>
+            <span class="videoSub">Captures live animation at selected speed</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="recordCheck" checked>
+            <span class="toggleBg"></span>
+          </label>
+        </div>
+
+        <div class="actionRow">
+          <button id="startBtn" class="btn mainBtn" disabled>Start Weaving</button>
+          <button id="resetBtn" class="btn resetBtnStyle" disabled>Reset</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="topStatus">
+          <div class="statusBox">
+            <span class="greenDot"></span>
+            <span id="status">Upload a photo to begin</span>
+          </div>
+          <div id="recTag" class="recBox hide">
+            <span class="redDot"></span>
+            <span>Recording Video</span>
+          </div>
+        </div>
+
+        <div class="canvasBox">
+          <canvas id="canvas" width="840" height="840"></canvas>
+          <div id="hintBox" class="hintBox">
+            <p>Your circular nail board is ready</p>
+            <span>Upload a photo or click Try Sample to start weaving</span>
+          </div>
+        </div>
+
+        <div class="bottomBar">
+          <div class="progressBox">
+            <div class="progressBg">
+              <div id="barFill" class="progressFill"></div>
+            </div>
+            <div class="progressText">
+              <span id="countText">0 / 3,600 threads</span>
+              <span id="pinText">Current Pin: --</span>
+            </div>
+          </div>
+
+          <div class="playBtns">
+            <button id="pauseBtn" class="smallBtn" disabled>Pause</button>
+            <button id="replayBtn" class="smallBtn" disabled>Replay</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/settings.js"></script>
+  <script src="js/photo.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

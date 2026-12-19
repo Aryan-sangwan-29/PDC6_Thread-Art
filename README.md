@@ -6,16 +6,16 @@ Creating realistic circular string art portraits usually requires either expensi
 
 **ThreadArt** solves this by bringing a high-precision, zero-dependency circular string art studio directly into the browser. Anyone can upload a portrait photo and watch 260 nails weave 3,600 adaptive threads live on canvas, record the animation as a video at custom speeds, and export a real-world pin-to-pin blueprint.
 
+## Live Demo
+
+**[Launch ThreadArt on Vercel](https://YOUR-VERCEL-LINK.vercel.app)**
+
 ## How It Works
 
 1. **Photo Preparation:** The uploaded image is automatically center-cropped, sharpened using an unsharp mask, and normalized for balanced contrast inside a circular frame.
 2. **Nail Geometry:** 260 evenly spaced nail coordinates are mapped along the circumference of the circular board.
 3. **Adaptive Thread Weaving:** On every step, the engine evaluates candidate pin-to-pin chords against the remaining target tones, selects the highest-accuracy path, and blends each thread into the canvas buffer so eyes, hair, and facial contours stay sharp.
 4. **Live Capture & Export:** While threads weave in real time at the chosen speed, the browser's `captureStream` and `MediaRecorder` APIs record the canvas directly for instant video download alongside HD PNG and `.txt` blueprint exports.
-
-## Live Demo
-
-**[Launch ThreadArt on Vercel](https://YOUR-VERCEL-LINK.vercel.app)**
 
 ## Folder Structure
 

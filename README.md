@@ -24,14 +24,15 @@ PDC6_Thread-Art/
 ├── index.html
 ├── README.md
 ├── css/
-│   ├── base.css        # Base reset, buttons, and color dots
-│   └── style.css       # Layout, soft-matte cards, and canvas stage
+│   ├── base.css      
+│   └── style.css       
 └── js/
-    ├── settings.js     # Board constants, themes, and speed presets
-    ├── photo.js        # Auto-crop, sharpening, and tone mapping
-    ├── draw.js         # Circular nail geometry and adaptive thread engine
-    ├── save.js         # Live video recording, PNG & blueprint export
-    └── script.js       # UI controls, animation loop, and replay logic
+    ├── settings.js    
+    ├── photo.js        
+    ├── draw.js        
+    ├── save.js         
+    └── script.js      
+```
 
 ## Features
 
